@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Claude-Style Warm Minimal Theme ===== */
+
+/* Scrollbar — warm toned */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 170, 160, 0.35);
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 170, 160, 0.6);
+}
+
+/* Smooth transitions globally */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+/* Reset transition for layout properties */
+*:not(button):not(a) {
+  transition-property: background-color, border-color, color, opacity;
+}
+
+/* Clean focus ring */
+*:focus-visible {
+  outline: 2px solid #C4704B;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Sidebar subtle hover */
+.sidebar-item {
+  transition: all 150ms ease;
+}
+.sidebar-item:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* Input area glow on focus */
+.chat-input-wrapper:focus-within {
+  box-shadow: 0 0 0 2px rgba(196, 112, 75, 0.15);
+}
+
+/* Prose overrides for assistant messages */
+.assistant-prose p {
+  margin-top: 0.25em;
+  margin-bottom: 0.5em;
+  line-height: 1.7;
+}
+
+.assistant-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.assistant-prose strong {
+  color: #1A1612;
+  font-weight: 600;
+}
+
+.assistant-prose code {
+  background: #F0EBE3;
+  color: #A85A38;
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.assistant-prose ul,
+.assistant-prose ol {
+  padding-left: 1.25em;
+  margin: 0.5em 0;
+}
+
+.assistant-prose li {
+  margin: 0.15em 0;
+}
+
+/* Tool call pill animation */
+@keyframes tool-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.tool-active {
+  animation: tool-pulse 1.5s ease-in-out infinite;
+}
+
+/* Subtle fade-in for messages */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-enter {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+/* Loading dots */
+@keyframes loadingDot {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.loading-dot:nth-child(1) { animation: loadingDot 1.4s ease-in-out infinite; }
+.loading-dot:nth-child(2) { animation: loadingDot 1.4s ease-in-out 0.2s infinite; }
+.loading-dot:nth-child(3) { animation: loadingDot 1.4s ease-in-out 0.4s infinite; }
